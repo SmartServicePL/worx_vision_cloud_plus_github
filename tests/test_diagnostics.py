@@ -14,7 +14,7 @@ HELPERS = ha_stubs.load("helpers")
 SERIAL = "202412345678"
 SECRETS = (
     "user@example.com", "hunter2", SERIAL, "uuid-secret", "AA:BB:CC:DD:EE:FF",
-    "54.1234567", "18.7654321", "mqtt.secret.example", "token-secret", "user-77",
+    "12.3456789", "98.7654321", "mqtt.secret.example", "token-secret", "user-77",
 )
 
 
@@ -42,8 +42,8 @@ def _device():
         raw_dat={
             "uuid": "uuid-secret",
             "mac": "AA:BB:CC:DD:EE:FF",
-            "rtk": {"pos": [54.1234567, 18.7654321], "gps": 4},
-            "modules": {"4G": {"geo": {"coo": [54.1234567, 18.7654321]}}},
+            "rtk": {"pos": [12.3456789, 98.7654321], "gps": 4},
+            "modules": {"4G": {"geo": {"coo": [12.3456789, 98.7654321]}}},
         },
         _worx_vision_product_item={
             "serial_number": SERIAL,
@@ -52,7 +52,7 @@ def _device():
             "lawn_size": 168,
         },
         _worx_vision_rtk_map={
-            "layers": {"boundaries": [{"zones": [{"id": 1, "area": 168, "contours": [{"points": [[54.1, 18.7]]}]}]}]}
+            "layers": {"boundaries": [{"zones": [{"id": 1, "area": 168, "contours": [{"points": [[12.3, 98.7]]}]}]}]}
         },
     )
 
@@ -96,7 +96,7 @@ class SensitiveRawPathTests(unittest.TestCase):
     def test_raw_entities_do_not_include_position(self) -> None:
         values = HELPERS.raw_entity_values(_device())
         dumped = json.dumps(values, default=str)
-        self.assertNotIn("54.1234567", dumped)
+        self.assertNotIn("12.3456789", dumped)
         self.assertIn("map-1", dumped)
 
 
