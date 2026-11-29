@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.6.1 - 2026-11-29
+
+- Wygląd i nazwa: logo Smart Service, nazwa „Worx Vision Cloud PLUS (Smart Service)”, opis po polsku i angielsku. Działanie bez zmian.
+- Look and name: Smart Service logo, name "Worx Vision Cloud PLUS (Smart Service)", description in Polish and English. No change in behaviour.
+
 ## 1.6.0 - 2026-10-11
 
 - Fixed MQTT reconnects leaving the previous connection running. pyworxcloud
