@@ -1,6 +1,6 @@
 {
   "domain": "worx_vision_cloud",
-  "name": "Worx Vision Cloud PLUS",
+  "name": "Worx Vision Cloud PLUS (Smart Service)",
   "after_dependencies": [],
   "codeowners": [
     "@SmartServicePL"
