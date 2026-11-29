@@ -1,218 +1,129 @@
-<p align="center">
-  <img src="logo.png" alt="Worx Vision Cloud PLUS" width="360">
-</p>
+<div align="center">
 
-# Worx Vision Cloud PLUS
+<img src="logo.png" alt="Smart Service" width="160">
 
-Custom Home Assistant integration for Worx Landroid Vision / Vision Cloud / RTK mowers.
+# Worx Vision Cloud PLUS (Smart Service)
 
-This integration is built on top of the community `pyworxcloud` library and adds a cleaner Home Assistant entity layer for Vision mowers: mower controls, useful sensors, diagnostics, schedule calendar, RTK map rendering and live-ish robot position tracking.
+### Kosiarki Worx Landroid Vision, Vision Cloud i RTK w Home Assistant: sterowanie, mapa RTK, harmonogram i diagnostyka.
 
-Integration prepared by **Smart Service**.
+<br>
 
-## Support
+[![Otwórz w HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SmartServicePL&repository=worx_vision_cloud_plus_github&category=integration)
 
-If this integration helps you, you can support Smart Service:
+[![Wersja](https://img.shields.io/github/v/release/SmartServicePL/worx_vision_cloud_plus_github?style=flat-square&label=wersja)](https://github.com/SmartServicePL/worx_vision_cloud_plus_github/releases)
+[![HACS](https://img.shields.io/badge/HACS-Default-41bdf5?style=flat-square)](https://hacs.xyz/)
+[![Home Assistant](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FSmartServicePL%2Fworx_vision_cloud_plus_github%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&color=41bdf5&style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 
-[Donate via Revolut](https://revolut.me/smartserwis)
+**Polski** · [English](README.en.md)
 
-## Features
+</div>
 
-- Native Home Assistant `lawn_mower` entity.
-- Start, pause and dock commands.
-- One-time mowing controls with runtime, edge cutting and experimental zone selection.
-- On-demand edge cutting button.
-- Native firmware `update` entity with OTA install support when Worx exposes it.
-- Rain delay, schedule time-extension, lawn area, lawn perimeter and Vision edge-distance number entities.
-- Switches for firmware auto update, mower lock and native schedule.
-- Battery, status, error and connectivity sensors.
-- Useful maintenance, cloud/MQTT, firmware-capability diagnostic and mowing-readiness sensors.
-- Schedule summary, next-schedule timestamp and Home Assistant calendar entity.
-- RTK map camera rendered from the Worx private map API with a recent RTK trail overlay.
-- RTK robot position as a `device_tracker`.
-- Optional RTK address sensor using OpenStreetMap Nominatim reverse geocoding, disabled by default.
-- Switches for Smart edge cutting and Save the hedgehogs.
-- Separate cloud and locally estimated daily mowing statistics, plus cumulative
-  covered area, lawn area and efficiency sensors.
-- Separate smart mowing automation blueprint repository.
-- Polish, English, German, French, Dutch, Spanish, Italian, Swedish, Norwegian
-  and Danish translations.
-- Optional raw payload entities for debugging, disabled by default.
+---
 
-## Languages
+## Co robi
 
-Worx Vision Cloud PLUS includes these languages:
+Integracja korzysta ze społecznościowej biblioteki `pyworxcloud` i dodaje do niej uporządkowaną warstwę encji Home Assistant dla kosiarek Vision.
 
-- Polish (`pl`)
-- English (`en`)
-- German (`de`)
-- French (`fr`)
-- Dutch (`nl`)
-- Spanish (`es`)
-- Italian (`it`)
-- Swedish (`sv`)
-- Norwegian Bokmål (`nb`)
-- Danish (`da`)
+- **Sterowanie:** natywna encja `lawn_mower` (start, pauza, powrót do stacji), koszenie jednorazowe z czasem pracy, koszeniem krawędzi i eksperymentalnym wyborem stref, przycisk przycinania krawędzi na żądanie.
+- **Ustawienia kosiarki:** opóźnienie po deszczu, wydłużenie harmonogramu, powierzchnia i obwód trawnika, odległość od krawędzi (Vision); przełączniki: automatyczna aktualizacja oprogramowania, blokada kosiarki, natywny harmonogram, inteligentne koszenie krawędzi i ochrona jeży. Aktualizacja oprogramowania (OTA) z encji `update`, gdy Worx ją udostępnia.
+- **Harmonogram:** podsumowanie, czas następnego zaplanowanego koszenia i kalendarz Home Assistant.
+- **Mapa RTK:** kamera z mapą rysowaną z prywatnego API map Worx, ze śladem ostatnich przejazdów, oraz pozycja robota jako `device_tracker`. Opcjonalny sensor adresu RTK (OpenStreetMap Nominatim) jest domyślnie wyłączony.
+- **Stan i serwis:** bateria, status, błędy, łączność, gotowość do koszenia, liczniki serwisowe noży i baterii, diagnostyka chmury/MQTT i możliwości oprogramowania. Dzienne statystyki koszenia osobno z chmury i osobno szacowane lokalnie.
+- **10 języków:** polski, angielski, niemiecki, francuski, niderlandzki, hiszpański, włoski, szwedzki, norweski (bokmål) i duński. Nazwy encji, stany i opcje są w języku wybranym w Home Assistant; podsumowania harmonogramu, dni tygodnia i wydarzenia kalendarza w języku systemu Home Assistant. Dla innych języków używany jest angielski.
 
-Entity names, status values and configuration options follow the language
-selected in Home Assistant. Schedule summaries, weekday labels and calendar
-events use the Home Assistant system language. English is used as the fallback
-when another language is selected.
+Pełna lista encji: [docs/entities.md](docs/entities.md).
 
-## Installation With HACS
+## Wymagania
 
-1. Open HACS.
-2. Add this repository as a custom repository.
-3. Select category `Integration`.
-4. Install **Worx Vision Cloud PLUS**.
-5. Restart Home Assistant.
-6. Go to `Settings > Devices & services > Add integration`.
-7. Search for `Worx Vision Cloud PLUS`.
+- kosiarka Worx Landroid Vision / Vision Cloud / RTK;
+- konto w aplikacji Worx Landroid (ten sam e-mail i hasło);
+- Home Assistant w wersji podanej na znaczku wyżej lub nowszej.
 
-## Manual Installation
+## Instalacja
 
-Copy this directory:
+### HACS
 
-```text
-custom_components/worx_vision_cloud
-```
+1. Kliknij **Otwórz w HACS** (przycisk wyżej) albo wyszukaj w HACS **Worx Vision Cloud PLUS**.
+2. Zainstaluj integrację i uruchom ponownie Home Assistant.
 
-to your Home Assistant config directory:
+### Ręcznie
 
-```text
-/config/custom_components/worx_vision_cloud
-```
+1. Skopiuj katalog `custom_components/worx_vision_cloud` do `/config/custom_components/worx_vision_cloud`.
+2. Uruchom ponownie Home Assistant.
 
-Then restart Home Assistant and add the integration from `Settings > Devices & services`.
+## Konfiguracja
 
-## Configuration
+1. **Ustawienia** → **Urządzenia i usługi** → **Dodaj integrację** → **Worx Vision Cloud PLUS**.
+2. Podaj e-mail i hasło takie jak w aplikacji Worx Landroid oraz chmurę: `worx`, `kress` albo `landxcape`. Weryfikację SSL większość osób powinna zostawić włączoną.
+3. Encje surowych danych (do diagnostyki, domyślnie wyłączone) włączysz później przyciskiem **Konfiguruj** na karcie integracji.
 
-Use the same e-mail and password as in the Worx Landroid app.
+Interwały serwisowe to osobne encje `number` dla każdej kosiarki: noże co określoną liczbę godzin (domyślnie 100 h), opcjonalnie co określoną liczbę dni (domyślnie wyłączone), bateria co określoną liczbę cykli ładowania (domyślnie 500). Wiki Worx podaje wymianę noży w kosiarkach Vision mniej więcej co 100–200 godzin pracy albo co 1–2 miesiące; dopasuj interwały do swojej kosiarki i trawnika.
 
-Supported cloud selector values:
+### Automatyzacje
 
-- `worx`
-- `kress`
-- `landxcape`
+Blueprint inteligentnego harmonogramu koszenia jest w osobnym repozytorium [worx_vision_cloud_plus_automation](https://github.com/SmartServicePL/worx_vision_cloud_plus_automation), razem z instrukcją i przyciskiem importu **My Home Assistant**.
 
-Most users should keep SSL verification enabled.
+### Harmonogram i statystyki koszenia
 
-Raw payload entities can be turned on or off later with **Configure** on the
-integration card.
+„Następne zaplanowane koszenie” to czas najbliższego włączonego okna w natywnym harmonogramie tygodniowym kosiarki. Encja jest niedostępna, gdy harmonogram jest wyłączony albo wstrzymany trybem imprezy. Nie przewiduje startów z automatyzacji Home Assistant.
 
-Maintenance intervals are per-mower `number` entities: blade service interval
-in hours (default 100 h), an optional blade interval in days (off by
-default) and battery service interval in charge cycles (default 500). The
-Worx Wiki suggests replacing Vision blades after roughly 100-200 operating
-hours or every 1-2 months; adjust the intervals to your mower and lawn.
+Worx podaje `area_mowed` jako narastający licznik skoszonej powierzchni, a nie „skoszono dziś”. Integracja zapamiętuje stan licznika o północy i pokazuje osobno:
 
-## Entities
+- **Łączna skoszona powierzchnia** — licznik Worx bez zmian;
+- **Skoszono dziś (chmura)** — dzisiejszy przyrost licznika;
+- **Postęp dzienny (chmura)** — dzienny przyrost z chmury podzielony przez powierzchnię trawnika;
+- **Szacowana powierzchnia/postęp** — lokalnie zmierzony czas pracy noży pomnożony przez długoterminową wydajność kosiarki.
 
-The exact entity list depends on what your mower reports. Typical entities include:
+Dane z chmury odświeżają się, gdy `pyworxcloud` odświeża dane (co 5–10 minut), z zapasowym odświeżeniem co 15 minut, ale mogą się spóźniać, bo prywatny serwer Worx bywa nieaktualny. Wartości szacowane zmieniają się w trakcie pracy, ale są szacunkiem, nie pomiarem. Powierzchnia skoszona obejmuje nakładające się przejazdy, więc może przekroczyć powierzchnię trawnika. Pierwszego dnia po instalacji bieżący licznik staje się punktem odniesienia, a dzienna wartość z chmury startuje od zera.
 
-- `lawn_mower` mower control
-- `button` refresh, reset blade runtime, reset battery cycles and start edge cutting
-- `calendar` mowing schedule
-- `camera` RTK map
-- `device_tracker` RTK robot position
-- `sensor` battery, status, error, readiness, cloud connection, RSSI, schedule, next schedule, rain delay, RTK map, RTK trail, cloud and estimated daily progress, today and total covered area, runtime, efficiency and maintenance values
-- `binary_sensor` online, IoT/MQTT registration, locked, rain, party mode, pause mode, blade/battery service due and firmware capability diagnostics
-- `switch` firmware auto update, mower lock, native schedule, Smart edge cutting and Save the hedgehogs
-- `number` rain delay, schedule time extension, lawn area, lawn perimeter, Vision edge distance and local blade/battery maintenance intervals
-- `update` firmware version, release notes and OTA install when supported
+### Mapa RTK
 
-See [docs/entities.md](docs/entities.md) for a more detailed list.
+Dla zgodnych kosiarek Vision Cloud / RTK integracja próbuje odczytać prywatny serwer map Worx i rysuje mapę jako kamerę Home Assistant (SVG). Mapa może zawierać granicę koszenia, obszary wyłączone, znaczniki i stację (gdy są dostępne), bieżącą pozycję robota i ślad ostatnich przejazdów przechowywany w pamięci Home Assistant.
 
-## Automations
+Sensor bieżącej strefy ustala strefę z pozycji RTK na wielokątach trawnika. Kamera mapy podaje osobno atrybuty `current_zone_*` i `first_zone_*`, żeby pierwszej skonfigurowanej strefy nie mylić z bieżącym położeniem robota.
 
-Home Assistant blueprints and automations are maintained in a separate repository:
+Mapa nie jest strumieniem wideo. Odświeża się, gdy Home Assistant dostanie nowe dane z chmury Worx albo gdy integracja odświeży dane z API.
 
-[SmartServicePL/worx_vision_cloud_plus_automation](https://github.com/SmartServicePL/worx_vision_cloud_plus_automation)
+Przykład karty z mapą RTK: [docs/dashboard-card-example.yaml](docs/dashboard-card-example.yaml).
 
-The smart mowing schedule blueprint lives there, together with its setup guide and the **My Home Assistant** import button.
+### Adres RTK
 
-## Schedule And Mowing Statistics
+Sensor **Adres RTK** jest domyślnie wyłączony. Po włączeniu wysyła zaokrąglone współrzędne kosiarki do OpenStreetMap Nominatim i przechowuje wynik przez 24 godziny.
 
-`Next schedule` is a timestamp for the next enabled slot in the mower's native
-weekly schedule. It becomes unavailable when that schedule is disabled or
-paused with party mode. It does not predict starts created by external Home
-Assistant automations.
+> **Prywatność:** włącz ten sensor tylko wtedy, gdy zgadzasz się na wysyłanie przybliżonych współrzędnych kosiarki do usługi wyszukiwania adresów. Współrzędne RTK mogą zdradzić położenie domu lub ogrodu. Zapytania są zaokrąglane, buforowane i ograniczane, żeby nie obciążać publicznej usługi Nominatim.
 
-Worx reports `area_mowed` as a cumulative covered-area counter, not as "area
-mowed today". The integration keeps a persisted local-midnight baseline and
-provides these separate values:
+## Prywatność i zgłaszanie błędów
 
-- **Total covered area**: the unmodified cumulative Worx counter.
-- **Area mowed today (cloud)**: today's increase of that counter.
-- **Daily progress (cloud)**: the cloud daily area divided by lawn size.
-- **Estimated area/progress**: locally observed blade-active time multiplied by
-  the mower's long-term covered-area efficiency.
+Mapy RTK i adresy mogą zawierać dokładny kształt ogrodu i współrzędne. Nie publikuj zrzutów pamięci, plików `.storage` Home Assistant, tokenów, numerów seryjnych, surowych odpowiedzi API ani zrzutów ekranu z dokładnym położeniem. Przed zgłoszeniem usuń dane prywatne z logów i zrzutów. Zobacz [SECURITY.md](SECURITY.md).
 
-Cloud statistics are refreshed whenever pyworxcloud refreshes its cloud data
-(every 5-10 minutes), with a 15-minute fallback, but can still lag because the
-private Worx endpoint itself may publish old values. The estimated sensors move
-while the mower works, but they are estimates rather than measurements. Covered
-area includes overlapping passes, so it can exceed the physical lawn area. On
-the first day after installing this feature, the current cumulative value
-becomes the baseline and the daily cloud value starts at zero.
+Do zgłoszenia najlepiej dołączyć plik z **Pobierz diagnostykę** na stronie integracji albo urządzenia. Zawiera stan kosiarki, surowe dane z chmury i dane produktu, bez danych logowania, numerów seryjnych, UUID, adresów MAC, danych MQTT, pozycji RTK i wszystkich współrzędnych; mapa RTK jest zredukowana do liczby granic i stref. Opcjonalne encje surowych danych nigdy nie pokazują pozycji RTK ani innych współrzędnych.
 
-## RTK Map
+## Ograniczenia
 
-For compatible Vision Cloud / RTK mowers the integration tries to read the private Worx map endpoint and renders a Home Assistant camera entity as SVG.
+- API chmury Worx / Positec nie jest oficjalnie publiczne. Część używanych tu adresów poznano metodą inżynierii wstecznej i mogą zmienić się bez zapowiedzi. To nieoficjalna integracja, nie oprogramowanie Worx.
+- Wybór stref działa pewnie tylko tam, gdzie obsługuje go protokół kosiarki. Starsze kosiarki z przewodem granicznym przyjmują jedną strefę. Część oprogramowania Vision/RTK, w tym zgłoszone WR312E 3.46.x, ignoruje numery stref w dostępnym poleceniu MQTT koszenia jednorazowego, choć oficjalna aplikacja wybiera strefy inną, nieujawnioną drogą. Dlatego wybór stref dla Vision/RTK jest eksperymentalny: pusty wybór uruchamia zwykłe koszenie wszystkich stref, a po wysłaniu stref do kosiarki Vision/RTK integracja zapisuje ostrzeżenie w logu Home Assistant.
+- Chmura nie podaje pewnej informacji, czy postój na ładowanie to przerwa, czy koniec całego cyklu koszenia. Dlatego integracja nie ma sensora „koszenie zakończone”.
 
-The map can include:
+## Wsparcie
 
-- mowing boundary
-- excluded areas
-- markers and station information when available
-- current robot position from RTK payload
-- recent RTK trail kept in memory by Home Assistant
+- Błędy i pomysły: [zgłoszenia na GitHubie](https://github.com/SmartServicePL/worx_vision_cloud_plus_github/issues).
+- Kontakt: [kontakt.smart.service@gmail.com](mailto:kontakt.smart.service@gmail.com)
+- Jeśli integracja Ci pomaga, możesz wesprzeć Smart Service: [Revolut](https://revolut.me/smartserwis)
+- Pełna lista zmian: [CHANGELOG.md](CHANGELOG.md) · Współpraca: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The current-zone sensor resolves the live RTK position against the lawn polygons.
-The map camera exposes separate `current_zone_*` and `first_zone_*` metadata so
-the first configured zone is not mistaken for the robot's current location.
+## Podziękowania, znaki towarowe i licencja
 
-The map is not a video stream. It updates when Home Assistant receives new data from Worx Cloud or when the integration refreshes cached API data.
+- Korzysta z biblioteki [`pyworxcloud`](https://github.com/MTrab/pyworxcloud).
+- Tłumaczenia (fr, de, nl, es, it, sv, nb, da) i lokalizacja: [@ADNPolymerase](https://github.com/ADNPolymerase).
+- Worx, Landroid, Kress i LandXcape są znakami towarowymi ich właścicieli. Integracja nie jest związana z Worx ani Positec.
+- Kod jest udostępniony na licencji [MIT](LICENSE).
 
-## RTK Address
+---
 
-The integration includes a disabled-by-default `RTK address` sensor. When enabled, it reverse-geocodes the mower's rounded RTK coordinates with OpenStreetMap Nominatim and caches the result for 24 hours.
+<div align="center">
 
-Enable this entity only if you accept sending approximate mower coordinates to the reverse-geocoding provider. This is intentionally opt-in because RTK coordinates can reveal a home or garden location. Lookups are rounded, cached and throttled to respect the public Nominatim service.
+**[smartservice.net.pl](https://smartservice.net.pl)** · [kontakt.smart.service@gmail.com](mailto:kontakt.smart.service@gmail.com)
 
-## Privacy
+<sub>Licencja MIT. © Smart Service Tczew i współtwórcy.</sub>
 
-RTK maps and address lookups can contain precise garden geometry and coordinates. Do not publish debug dumps, Home Assistant storage files, access tokens, serial numbers, raw API responses or screenshots showing exact locations.
-
-Before opening an issue, remove private data from logs and screenshots. See [SECURITY.md](SECURITY.md).
-
-For bug reports, prefer **Download diagnostics** on the integration or device
-page. The diagnostics file contains the mower state, the raw cloud payload and
-the product details, with login data, serial numbers, UUID, MAC addresses, MQTT
-details, the RTK position and all coordinates removed; the RTK map is reduced to
-the number of boundaries and zones. Optional raw payload entities never expose
-the RTK position or other coordinate fields.
-
-## Limitations
-
-The Worx / Positec cloud API is not officially public. Some endpoints used here are reverse-engineered and can change without notice. This is a best-effort custom integration, not official Worx software.
-
-Zone selection is reliable only where the mower protocol supports it. Older
-boundary-wire mowers accept one zone. Some Vision/RTK firmware, including the
-reported WR312E firmware 3.46.x, ignores zone IDs in the available MQTT
-one-time-mowing command even though the official app can select zones through
-an undisclosed cloud route. For that reason Vision/RTK zone selection remains
-experimental; leaving the selection empty starts normal all-zone mowing. When
-zones are sent to a Vision/RTK mower, the integration writes a warning to the
-Home Assistant log.
-
-The cloud does not expose a reliable flag distinguishing a temporary charging
-stop from completion of the whole mowing cycle. The integration therefore does
-not claim to provide a definitive "mowing finished" sensor.
-
-## Credits
-
-- Uses [`pyworxcloud`](https://github.com/MTrab/pyworxcloud).
-- Integration prepared by **Smart Service**.
-- Translations (fr, de, nl, es, it, sv, nb, da) and localisation work:
-  [@ADNPolymerase](https://github.com/ADNPolymerase).
+</div>
